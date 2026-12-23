@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_rides
+    description: Staging view for raw ride events.
+    columns:
+      - name: ride_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_rides
+    description: Core ride fact table for downstream analytics.
+    columns:
+      - name: ride_id
+        tests:
+          - unique
+          - not_null
